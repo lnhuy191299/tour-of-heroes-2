@@ -1,0 +1,19 @@
+<ng-container *ngIf="isLoading$ | async; else heroesTemplate">
+  <app-spinner size="120px"></app-spinner>
+</ng-container>
+<ng-template #heroesTemplate>
+  <app-hero-card
+    *ngFor="let hero of heroes$ | async"
+    [id]="hero.id"
+    [name]="hero.name"
+    [power]="hero.power"
+    [alterEgo]="hero.alterEgo || ''"
+    [rank]="hero.rank | rankName : (rankOptions$ | async) || []"
+    [description]="hero.description || ''"
+  >
+    <ng-template>
+      <a class="edit" (click)="goToDetails(hero)">Edit✎</a>
+      <a class="delete" (click)="deleteHero(hero)">Delete 🗑</a>
+    </ng-template>
+  </app-hero-card>
+</ng-template>

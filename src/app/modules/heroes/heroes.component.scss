@@ -1,0 +1,33 @@
+:host {
+  display: grid;
+  gap: 16px 24px;
+  grid-template-columns: repeat(3, minmax(300px, 1fr));
+}
+
+app-spinner {
+  margin: auto;
+  grid-column: 1 / 4;
+  border-width: 10px;
+}
+
+a.edit,
+a.delete {
+  padding: 4px 6px;
+  text-align: center;
+  vertical-align: -webkit-baseline-middle;
+  letter-spacing: 0.75px;
+  cursor: pointer;
+}
+
+a.edit {
+  color: #3f51b5;
+}
+
+a.delete {
+  color: red;
+}
+
+a.edit:hover,
+a.delete:hover {
+  text-decoration: underline;
+}
